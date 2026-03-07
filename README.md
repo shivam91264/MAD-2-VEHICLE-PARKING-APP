@@ -1,0 +1,74 @@
+# Vehicle Parking App - V2 
+Vehicle Parking App for the IITM MAD-II Project.
+
+This is a full-stack Vehicle Parking Management System that helps users book parking spots and allows admins to manage bookings, slots, and reports. It’s built using **Flask** for the backend and **Vue.js** for the frontend. Redis and Celery are used for background tasks like sending reminders and generating reports, and MailHog is used to test email notifications during development.
+
+---
+
+##  Tech Stack
+
+- **Frontend:** Vue.js, Bootstrap
+- **Backend:** Flask (Python)
+- **Database:** SQLite
+- **Task Queue:** Celery + Redis
+- **Email Service (for dev):** MailHog
+- **Others:** Redis for caching, Celery Beat for periodic jobs
+
+---
+
+##  How to Run the Project (WSL Guide)
+
+Follow the steps below to run the project locally in your **WSL (Ubuntu on Windows)** environment.
+
+---
+
+### ✅ Step 1: Backend Setup
+
+```bash
+# Create and activate virtual environment
+python3 -m venv venv
+source venv/bin/activate
+
+# Install required Python packages
+pip install -r requirements.txt
+
+
+
+# Move into the frontend directory if needed
+cd frontend
+
+# Install dependencies
+npm install
+
+# Start the frontend development server
+npm run dev
+
+
+
+# Make sure you're inside the backend directory
+python3 main.py
+
+
+
+# Start Redis in background (make sure it's installed)
+redis-server
+
+
+
+# Celery Worker (for background tasks)
+celery -A main.celery_app worker --loglevel=info
+
+
+
+# Celery Beat (for scheduled tasks)
+celery -A main.celery_app beat --loglevel=info
+
+
+
+# Simply run the command (make sure MailHog is installed)
+MailHog
+
+
+
+#MailHog Web Interface
+http://localhost:8025
