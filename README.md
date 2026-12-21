@@ -9,7 +9,7 @@ This is a full-stack Vehicle Parking Management System that helps users book par
 
 - **Frontend:** Vue.js, Bootstrap
 - **Backend:** Flask (Python)
-- **Database:** SQLite
+- **Database:** SQLite locally; PostgreSQL when `DATABASE_URL` is configured
 - **Task Queue:** Celery + Redis
 - **Email Service (for dev):** MailHog
 - **Others:** Redis for caching, Celery Beat for periodic jobs
@@ -23,6 +23,8 @@ Follow the steps below to run the project locally in your **WSL (Ubuntu on Windo
 ---
 
 ### ✅ Step 1: Backend Setup
+
+For local development, copy `backend/.env.example` to `backend/.env`. Set `DATABASE_URL` to your Neon connection string, plus `ADMIN_EMAIL` and `ADMIN_PASSWORD` for the administrator account. When both admin values are set, the app creates or updates that admin account at startup, including updating the legacy `admin@gmail.com` account. The configured password is reapplied at every startup. Keep `backend/.env` private and do not commit it. If `DATABASE_URL` is unset, the app continues to use its local SQLite database.
 
 ```bash
 # Create and activate virtual environment

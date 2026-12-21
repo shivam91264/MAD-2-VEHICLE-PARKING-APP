@@ -5,6 +5,9 @@ __pycache__/
 *.pyd
 .Python
 venv/
+.env
+.env.*
+!.env.example
 
 # Database
 *.db

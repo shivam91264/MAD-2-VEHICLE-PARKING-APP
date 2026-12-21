@@ -1,4 +1,4 @@
-from app.models.models import db 
+from app.models.models import db, User
 from app.config.config import Config
 from app.cache import cache
 
@@ -43,10 +43,24 @@ from app.resources.parkinglot.admin_operations import *
 
 with app.app_context():
     db.create_all()
-    user = User.query.filter_by(full_name="admin").first()
-    if not user:
-        user = User(full_name="admin",email="admin@gmail.com",password_hash=generate_password_hash("admin"),phone=7028539905,address="Thane",pin_code=421302,role="admin")
-        db.session.add(user)
-        db.session.commit()        
+    if bool(Config.ADMIN_EMAIL) != bool(Config.ADMIN_PASSWORD):
+        raise RuntimeError("Set both ADMIN_EMAIL and ADMIN_PASSWORD to configure the admin account.")
+
+    if Config.ADMIN_EMAIL and Config.ADMIN_PASSWORD:
+        admin = User.query.filter_by(email=Config.ADMIN_EMAIL).first()
+        if admin and admin.role != 'admin':
+            raise RuntimeError("ADMIN_EMAIL is already assigned to a non-admin account.")
+
+        if not admin:
+            admin = User.query.filter_by(email='admin@gmail.com', role='admin').first()
+
+        if not admin:
+            admin = User(full_name='admin', role='admin')
+
+        admin.email = Config.ADMIN_EMAIL
+        admin.password_hash = generate_password_hash(Config.ADMIN_PASSWORD)
+        admin.role = 'admin'
+        db.session.add(admin)
+        db.session.commit()
 
 

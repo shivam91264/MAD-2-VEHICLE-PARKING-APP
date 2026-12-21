@@ -5,12 +5,17 @@ from flask_jwt_extended import jwt_required, get_jwt_identity
 from flask import request, jsonify
 
 
+def is_admin_user():
+    return User.query.filter_by(
+        email=get_jwt_identity(),
+        role='admin'
+    ).first() is not None
+
 
 @app.route('/admin/count_users', methods=["GET"])
 @jwt_required()
 def count_users():
-    current_user_email = get_jwt_identity()
-    if current_user_email != "admin@gmail.com":
+    if not is_admin_user():
         return jsonify({"msg": "pls login with admin"}), 401
     all_users = User.query.filter_by(role='user').all()
     return jsonify({"count": len(all_users)}), 200
@@ -20,8 +25,7 @@ def count_users():
 @app.route("/admin/create_lots", methods=["POST"])
 @jwt_required()
 def create_parking_lot():
-    current_user_email = get_jwt_identity()
-    if current_user_email != "admin@gmail.com":
+    if not is_admin_user():
         return jsonify({"msg": "pls login with admin"}), 401
     data = request.get_json()   
     new_lot = ParkingLot(
@@ -111,8 +115,7 @@ def delete_parking_lot(lot_id):
 @app.route("/admin/users", methods=["GET"])
 @jwt_required()
 def get_all_users():
-    current_user_email = get_jwt_identity()
-    if current_user_email != "admin@gmail.com":
+    if not is_admin_user():
         return jsonify({"msg": "pls login with admin"}), 401
     all_users = User.query.filter_by(role='user').all()
     return jsonify([user.serialize() for user in all_users]), 200
@@ -122,8 +125,7 @@ def get_all_users():
 @app.route("/admin/all_spot/<int:lot_id>", methods=["GET"])
 @jwt_required()
 def get_all_spot(lot_id):
-    current_user_email = get_jwt_identity()
-    if current_user_email != "admin@gmail.com":
+    if not is_admin_user():
         return jsonify({"msg": "pls login with admin"}), 401
     spots_in_lot = ParkingSpot.query.filter_by(lot_id=lot_id).all()
     if not spots_in_lot:
@@ -166,8 +168,7 @@ def get_all_spot(lot_id):
 @app.route("/admin/parking_lots/<int:lot_id>", methods=["GET"])
 @jwt_required()
 def get_all_parking_lots(lot_id):
-    current_user_email = get_jwt_identity()
-    if current_user_email != "admin@gmail.com":
+    if not is_admin_user():
         return jsonify({"msg": "pls login with admin"}), 401
     lot = ParkingLot.query.filter_by(id=lot_id).first()
     if not lot:
@@ -180,8 +181,7 @@ def get_all_parking_lots(lot_id):
 @app.route("/admin/stats", methods=["GET"])
 @jwt_required()
 def get_admin_stats():
-    current_user_email = get_jwt_identity()
-    if current_user_email != "admin@gmail.com":
+    if not is_admin_user():
         return jsonify({"msg": "pls login with admin"}), 401
     all_lots = ParkingLot.query.all()
     response_data = []
