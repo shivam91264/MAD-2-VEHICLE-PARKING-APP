@@ -1362,6 +1362,7 @@ export default {
     padding: 1.15rem 1.15rem 1.2rem;
   }
 
+  
   .lot-meta-row {
     flex-wrap: wrap;
     align-items: center;
