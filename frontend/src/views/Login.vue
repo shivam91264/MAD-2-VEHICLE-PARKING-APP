@@ -211,7 +211,15 @@ export default {
 
         console.log("Login successful, token stored.");
 
-        if (user.roles === 'admin') {
+        const redirect = this.$route.query.redirect;
+        if (
+          user.roles !== 'admin' &&
+          typeof redirect === 'string' &&
+          redirect.startsWith('/') &&
+          !redirect.startsWith('//')
+        ) {
+          this.$router.push(redirect);
+        } else if (user.roles === 'admin') {
           this.$router.push('/admin/dashboard');
         } else {
           this.$router.push('/user/dashboard'); 

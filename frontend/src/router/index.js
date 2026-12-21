@@ -105,26 +105,23 @@ const router = createRouter({
         {
             path: '/user/about',
             name: 'about',
-            component: About,
-            meta: { requiresAuth: true }
+            component: About
         },
         {
             path: '/user/parking',
             name: 'parking',
-            component: Parking,
-            meta: { requiresAuth: true }
+            component: Parking
         },
         {
             path: '/user/search',
             name: 'search',
-            component: Search,
-            meta: { requiresAuth: true }
+            component: Search
         },
         {
             path: '/user/booking/:id',
             name: 'parkingbooking',
             component: ParkingBooking,
-            meta: { requiresAuth: true }
+            meta: { requiresAuth: true, role: 'user' }
         },
         {
             path: '/user/summary',
@@ -140,6 +137,28 @@ const router = createRouter({
         },
 
     ]
+})
+
+router.beforeEach((to) => {
+    const requiresAuth = to.matched.some(route => route.meta.requiresAuth)
+    if (requiresAuth && !localStorage.getItem('authToken')) {
+        return {
+            name: 'login',
+            query: { redirect: to.fullPath }
+        }
+    }
+
+    const requiredRole = to.matched.find(route => route.meta.role)?.meta.role
+    const userRole = localStorage.getItem('userRole')
+    if (requiredRole && userRole !== requiredRole) {
+        if (userRole === 'admin') {
+            return { name: 'admindashboard' }
+        }
+        if (userRole === 'user') {
+            return { name: 'userdashboard' }
+        }
+        return { name: 'login' }
+    }
 })
 
 export default router

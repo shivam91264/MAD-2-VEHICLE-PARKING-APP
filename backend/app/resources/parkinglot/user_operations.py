@@ -222,7 +222,6 @@ def booking_status(booking_id):
 
 
 @app.route("/parking_lots", methods=["GET"])
-@jwt_required()
 @cache.cached(timeout=10, query_string=True)
 def get_all_lots():
     all_lots = ParkingLot.query.all()    

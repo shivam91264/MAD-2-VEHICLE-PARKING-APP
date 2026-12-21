@@ -3,45 +3,211 @@
     <Navbar />
 
     <main class="parking-lots-page">
-      <!-- PAGE HEADER & SEARCH BAR -->
-      <header class="page-header">
-        <div class="container">
-          <div class="row align-items-end g-4">
+      <!-- HERO BANNER -->
+      <section class="hero-banner">
+        <img
+          src="../assets/car-3.jpg"
+          class="hero-bg-image"
+          alt="Parking lot banner"
+        />
+        <div class="hero-overlay"></div>
+
+        <div class="container hero-container">
+          <div class="row align-items-center g-4 g-lg-5">
+            <!-- LEFT COLUMN: Heading & Subtitle -->
             <div class="col-lg-6">
-              <span class="eyebrow-badge mb-2">
-                <i class="bi bi-geo-alt"></i>
-                Browse Lots
-              </span>
-              <h1 class="page-title">Find a Parking Spot</h1>
-              <p class="page-subtitle mb-0">
-                Search by lot name or location to check live open spaces and
-                hourly rates.
+              <span class="hero-eyebrow">Browse Parking Lots</span>
+              <h1 class="hero-title">Find a Parking Spot</h1>
+              <p class="hero-subtitle mb-0">
+                Check nearby lots, compare hourly rates, and see which spaces
+                are open before you head out.
               </p>
             </div>
 
+            <!-- RIGHT COLUMN: Search Bar & Quick Highlights -->
             <div class="col-lg-6">
-              <div class="search-box">
-                <label for="lotSearch" class="visually-hidden">
-                  Search parking lots by name or location
-                </label>
-                <div class="input-group custom-search-group">
-                  <span class="input-group-text" aria-hidden="true">
-                    <i class="bi bi-search"></i>
+              <div class="hero-right-panel">
+                <!-- Hero Search Bar (uses existing searchQuery v-model) -->
+                <div class="hero-search-card">
+                  <label for="lotSearch" class="visually-hidden">
+                    Search parking lots by name or location
+                  </label>
+                  <span class="hero-search-icon" aria-hidden="true">
+                    <svg
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <circle cx="11" cy="11" r="8"></circle>
+                      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
                   </span>
+
                   <input
                     id="lotSearch"
                     v-model="searchQuery"
                     type="search"
-                    class="form-control search-input"
+                    class="hero-search-input"
                     placeholder="Search by lot name or location..."
                     autocomplete="off"
                   />
+
+                  <button
+                    v-if="searchQuery"
+                    type="button"
+                    class="hero-clear-btn"
+                    @click="searchQuery = ''"
+                    aria-label="Clear search"
+                  >
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <line x1="18" y1="6" x2="6" y2="18"></line>
+                      <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                    <span>Clear</span>
+                  </button>
+                </div>
+
+                <!-- Quick Highlights Row -->
+                <div class="hero-meta-tags">
+                  <span>Live spot counts</span>
+                  <span>Clear hourly rates</span>
+                  <span>Instant booking</span>
                 </div>
               </div>
             </div>
           </div>
         </div>
-      </header>
+      </section>
+
+      <!-- OVERLAPPING FEATURE STRIP (matches Home & About) -->
+      <section class="highlights-strip-section" aria-label="Parking highlights">
+        <div class="container">
+          <div class="highlights-card">
+            <div class="row g-3 g-lg-4">
+              <div class="col-12 col-sm-6 col-lg-3">
+                <div class="highlight-item">
+                  <div class="highlight-icon" aria-hidden="true">
+                    <svg
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"></path>
+                      <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                  </div>
+                  <div class="min-w-0">
+                    <h2 class="highlight-title">Live availability</h2>
+                    <p class="highlight-text mb-0">
+                      Check open spaces in each lot before you leave.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-12 col-sm-6 col-lg-3">
+                <div class="highlight-item">
+                  <div class="highlight-icon" aria-hidden="true">
+                    <svg
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <circle cx="11" cy="11" r="8"></circle>
+                      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                  </div>
+                  <div class="min-w-0">
+                    <h2 class="highlight-title">Quick search</h2>
+                    <p class="highlight-text mb-0">
+                      Filter lots right away by name or area.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-12 col-sm-6 col-lg-3">
+                <div class="highlight-item">
+                  <div class="highlight-icon" aria-hidden="true">
+                    <svg
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                      <line x1="7" y1="7" x2="7.01" y2="7"></line>
+                    </svg>
+                  </div>
+                  <div class="min-w-0">
+                    <h2 class="highlight-title">Clear pricing</h2>
+                    <p class="highlight-text mb-0">
+                      See exact hourly rates upfront before booking.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-12 col-sm-6 col-lg-3">
+                <div class="highlight-item">
+                  <div class="highlight-icon" aria-hidden="true">
+                    <svg
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                      <line x1="16" y1="2" x2="16" y2="6"></line>
+                      <line x1="8" y1="2" x2="8" y2="6"></line>
+                      <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                  </div>
+                  <div class="min-w-0">
+                    <h2 class="highlight-title">Easy booking</h2>
+                    <p class="highlight-text mb-0">
+                      Pick any open lot and confirm your spot quickly.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <!-- MAIN CONTENT -->
       <section class="page-content">
@@ -60,7 +226,22 @@
           <!-- ERROR STATE -->
           <div v-else-if="errorMessage" class="state-card error-state-card">
             <div class="alert-banner alert-banner-danger" role="alert">
-              <i class="bi bi-exclamation-triangle-fill"></i>
+              <svg
+                class="alert-icon"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                <line x1="12" y1="9" x2="12" y2="13"></line>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
               <div>
                 <strong class="alert-title">Could not load parking lots</strong>
                 <p class="alert-text mb-0">{{ errorMessage }}</p>
@@ -73,33 +254,44 @@
 
           <!-- RESULTS -->
           <template v-else>
-            <!-- SUMMARY BAR -->
+            <!-- RESULTS BAR CARD (matches Search page) -->
             <div
               v-if="parkingLots.length > 0"
               class="results-bar mb-4"
             >
-              <div class="results-count">
-                <span class="results-strong">
-                  {{ filteredLots.length }}
-                  {{ filteredLots.length === 1 ? 'parking lot' : 'parking lots' }}
-                </span>
-                <span v-if="searchQuery" class="results-muted">
-                  matching "{{ searchQuery }}"
-                </span>
-                <span v-else class="results-muted">
-                  listed across all areas
-                </span>
-              </div>
+              <div class="results-left">
+                <div class="results-count">
+                  <span class="results-strong">
+                    {{ filteredLots.length }}
+                    {{
+                      filteredLots.length === 1
+                        ? 'parking lot'
+                        : 'parking lots'
+                    }}
+                  </span>
+                  <span v-if="searchQuery" class="results-muted">
+                    matching "{{ searchQuery }}"
+                  </span>
+                  <span v-else class="results-muted">
+                    listed across all areas
+                  </span>
+                </div>
 
-              <div class="results-meta">
                 <span class="open-count-pill">
                   <span class="status-dot dot-open" aria-hidden="true"></span>
-                  {{
-                    parkingLots.filter(l => l.available_spots > 0).length
-                  }}
+                  {{ parkingLots.filter(l => l.available_spots > 0).length }}
                   open now
                 </span>
               </div>
+
+              <button
+                v-if="searchQuery"
+                type="button"
+                class="btn-bar-clear"
+                @click="searchQuery = ''"
+              >
+                Clear search
+              </button>
             </div>
 
             <!-- EMPTY STATE -->
@@ -107,11 +299,37 @@
               v-if="filteredLots.length === 0"
               class="state-card text-center"
             >
-              <div class="empty-icon mx-auto mb-3">
-                <i
-                  class="bi"
-                  :class="searchQuery ? 'bi-search' : 'bi-car-front'"
-                ></i>
+              <div class="empty-icon mx-auto mb-3" aria-hidden="true">
+                <svg
+                  v-if="searchQuery"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <svg
+                  v-else
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="3" y="11" width="18" height="7" rx="2"></rect>
+                  <path d="M5 11l2-5h10l2 5"></path>
+                  <circle cx="7.5" cy="18" r="1.5"></circle>
+                  <circle cx="16.5" cy="18" r="1.5"></circle>
+                </svg>
               </div>
               <h2 class="state-title">
                 {{
@@ -133,8 +351,23 @@
                 class="btn btn-clear-search mt-4"
                 @click="searchQuery = ''"
               >
-                <i class="bi bi-x-circle me-2"></i>
-                Clear search
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="me-2"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="15" y1="9" x2="9" y2="15"></line>
+                  <line x1="9" y1="9" x2="15" y2="15"></line>
+                </svg>
+                <span>Clear search</span>
               </button>
             </div>
 
@@ -191,7 +424,21 @@
                     <h2 class="lot-title">{{ lot.name }}</h2>
 
                     <p class="lot-address mb-0">
-                      <i class="bi bi-geo-alt-fill" aria-hidden="true"></i>
+                      <svg
+                        class="lot-address-icon"
+                        width="15"
+                        height="15"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                      </svg>
                       <span>{{ lot.address }}</span>
                     </p>
 
@@ -233,11 +480,22 @@
                       @click="goToBookingPage(lot.id)"
                     >
                       <span>Book Now</span>
-                      <i
+                      <svg
                         v-if="lot.available_spots > 0"
-                        class="bi bi-arrow-right ms-2"
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        class="ms-2"
                         aria-hidden="true"
-                      ></i>
+                      >
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                      </svg>
                     </button>
                   </div>
                 </article>
@@ -246,7 +504,22 @@
 
             <!-- Quiet Helper Strip -->
             <div v-if="filteredLots.length > 0" class="info-strip mt-5">
-              <i class="bi bi-info-circle" aria-hidden="true"></i>
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="info-strip-icon"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+              </svg>
               <span>
                 Spot counts and hourly rates are shown on each card. Pick any
                 open lot to continue to booking.
@@ -348,7 +621,6 @@ export default {
   --danger-soft: #fef2f2;
   --danger-border: #fecaca;
   --radius-card: 16px;
-  --radius-input: 10px;
   --radius-btn: 10px;
   --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 14px rgba(15, 23, 42, 0.04);
   --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.09);
@@ -358,120 +630,243 @@ export default {
     'Helvetica Neue', Arial, sans-serif;
   color: var(--text-primary);
   background-color: var(--bg-page);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
-/* Header Band */
-.page-header {
-  background-color: var(--bg-card);
-  border-bottom: 1px solid var(--border-subtle);
-  padding: 2.25rem 0 2.35rem;
+/* HERO BANNER (with About.vue background image) */
+.hero-banner {
+  position: relative;
+  overflow: hidden;
+  padding: 4.25rem 0 7rem;
+  color: #ffffff;
+  background-color: #0f172a;
 }
 
-.eyebrow-badge {
+.hero-bg-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    115deg,
+    rgba(15, 23, 42, 0.88) 0%,
+    rgba(23, 37, 84, 0.78) 52%,
+    rgba(30, 58, 138, 0.68) 100%
+  );
+}
+
+.hero-container {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--brand-blue);
-  background-color: var(--brand-blue-soft);
-  padding: 0.3rem 0.75rem;
-  border-radius: 999px;
-}
-
-.page-title {
-  font-size: clamp(1.6rem, 2.8vw, 2.15rem);
+  font-size: 0.72rem;
   font-weight: 700;
-  line-height: 1.22;
-  letter-spacing: -0.02em;
-  color: var(--brand-navy);
-  margin-bottom: 0.4rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #dbeafe;
+  background-color: rgba(37, 99, 235, 0.34);
+  border: 1px solid rgba(147, 197, 253, 0.42);
+  padding: 0.36rem 0.9rem;
+  border-radius: 999px;
+  margin-bottom: 1.15rem;
 }
 
-.page-subtitle {
-  font-size: 0.96rem;
-  line-height: 1.55;
-  color: var(--text-secondary);
+.hero-title {
+  font-size: clamp(2rem, 4.2vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  margin-bottom: 0.95rem;
+}
+
+.hero-subtitle {
+  font-size: clamp(0.96rem, 1.3vw, 1.06rem);
+  line-height: 1.62;
+  color: #e2e8f0;
   max-width: 520px;
 }
 
-/* Search Bar */
-.search-box {
-  max-width: 480px;
+/* Right Column: Search Bar & Tags */
+.hero-right-panel {
+  max-width: 540px;
   margin-left: auto;
 }
 
-.custom-search-group {
-  border-radius: var(--radius-input);
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-}
-
-.custom-search-group > .input-group-text {
-  background-color: #f8fafc;
-  border: 1px solid #cbd5e1;
-  border-right: 0;
-  color: var(--text-secondary);
-  border-top-left-radius: var(--radius-input);
-  border-bottom-left-radius: var(--radius-input);
-  border-top-right-radius: 0;
-  border-bottom-right-radius: 0;
-  padding: 0.65rem 0.9rem 0.65rem 1.05rem;
-  transition: border-color 0.15s ease, color 0.15s ease;
-}
-
-.search-input {
-  min-height: 48px;
-  font-size: 0.95rem;
-  color: var(--text-primary);
+.hero-search-card {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
   background-color: #ffffff;
-  border: 1px solid #cbd5e1;
-  border-left: 0;
-  border-top-left-radius: 0;
-  border-bottom-left-radius: 0;
-  border-top-right-radius: var(--radius-input);
-  border-bottom-right-radius: var(--radius-input);
-  padding: 0.65rem 1rem 0.65rem 0.4rem;
-  box-shadow: none;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 14px;
+  padding: 0.45rem 0.55rem 0.45rem 1.05rem;
+  box-shadow: 0 16px 38px rgba(15, 23, 42, 0.32);
+  transition: box-shadow 0.16s ease, border-color 0.16s ease;
 }
 
-.search-input::placeholder {
+.hero-search-card:focus-within {
+  border-color: #93c5fd;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.34), 0 16px 38px rgba(15, 23, 42, 0.34);
+}
+
+.hero-search-icon {
+  flex-shrink: 0;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-search-card:focus-within .hero-search-icon {
+  color: var(--brand-blue);
+}
+
+.hero-search-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-size: 0.96rem;
+  color: var(--text-primary);
+  padding: 0.25rem 0.2rem;
+}
+
+.hero-search-input::placeholder {
   color: #94a3b8;
 }
 
-.custom-search-group:focus-within {
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+.hero-search-input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
 }
 
-.custom-search-group:focus-within > .input-group-text {
-  border-color: var(--brand-blue);
+.hero-clear-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  min-height: 36px;
+  padding: 0.35rem 0.78rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  background-color: #f8fafc;
+  color: #475569;
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.hero-clear-btn:hover {
+  background-color: #e2e8f0;
+  border-color: #cbd5e1;
+  color: var(--brand-navy);
+}
+
+/* Inline Meta Tags under Search Bar */
+.hero-meta-tags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.5rem;
+  margin-top: 1.15rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #f1f5f9;
+}
+
+/* OVERLAPPING 4-COLUMN HIGHLIGHTS STRIP */
+.highlights-strip-section {
+  position: relative;
+  z-index: 3;
+  margin-top: -3.25rem;
+  margin-bottom: 0.25rem;
+}
+
+.highlights-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  padding: 1.35rem 1.6rem;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+}
+
+.highlight-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.highlight-icon {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background-color: var(--brand-blue-soft);
   color: var(--brand-blue);
-  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.search-input:focus {
-  border-color: var(--brand-blue);
-  box-shadow: none;
-  outline: none;
+.highlight-title {
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--brand-navy);
+  margin-bottom: 0.22rem;
+}
+
+.highlight-text {
+  font-size: 0.82rem;
+  line-height: 1.48;
+  color: var(--text-secondary);
 }
 
 /* Main Content */
 .page-content {
-  padding: 2rem 0 4rem;
+  padding: 1.75rem 0 4rem;
 }
 
-/* Results Summary Bar */
+/* Results Bar Card (matches Search page) */
 .results-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem 1.25rem;
   flex-wrap: wrap;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 0.9rem 1.3rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.results-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem 0.95rem;
 }
 
 .results-count {
-  font-size: 0.92rem;
+  font-size: 0.93rem;
   line-height: 1.45;
   color: var(--text-secondary);
 }
@@ -490,15 +885,31 @@ export default {
 .open-count-pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  font-size: 0.8rem;
+  gap: 0.42rem;
+  font-size: 0.79rem;
   font-weight: 600;
   color: #15803d;
   background-color: var(--success-soft);
   border: 1px solid var(--success-border);
-  padding: 0.32rem 0.78rem;
+  padding: 0.28rem 0.72rem;
   border-radius: 999px;
   white-space: nowrap;
+}
+
+.btn-bar-clear {
+  border: 1px solid #cbd5e1;
+  background-color: #ffffff;
+  color: var(--brand-navy);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.38rem 0.85rem;
+  border-radius: 8px;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-bar-clear:hover {
+  background-color: #f1f5f9;
+  border-color: #94a3b8;
 }
 
 /* Status Dots */
@@ -657,9 +1068,8 @@ export default {
   word-break: break-word;
 }
 
-.lot-address i {
+.lot-address-icon {
   color: var(--brand-blue);
-  font-size: 0.86rem;
   margin-top: 0.2rem;
   flex-shrink: 0;
 }
@@ -749,7 +1159,7 @@ export default {
   border-radius: var(--radius-btn);
   box-shadow: 0 2px 6px rgba(37, 99, 235, 0.2);
   transition: background-color 0.15s ease, border-color 0.15s ease,
-    box-shadow 0.15s ease, transform 0.15s ease;
+    box-shadow 0.15s ease;
 }
 
 .btn-book:hover:not(:disabled) {
@@ -801,7 +1211,6 @@ export default {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.45rem;
 }
 
 .state-title {
@@ -854,8 +1263,7 @@ export default {
   color: #991b1b;
 }
 
-.alert-banner-danger i {
-  font-size: 1.15rem;
+.alert-icon {
   color: var(--danger);
   margin-top: 0.12rem;
   flex-shrink: 0;
@@ -894,30 +1302,60 @@ export default {
   text-align: center;
 }
 
-.info-strip i {
+.info-strip-icon {
   color: var(--brand-blue);
   flex-shrink: 0;
 }
 
 /* Responsive Adjustments */
 @media (max-width: 991.98px) {
-  .search-box {
+  .hero-banner {
+    padding: 3rem 0 5.5rem;
+  }
+
+  .hero-right-panel {
     max-width: none;
     margin-left: 0;
   }
 
-  .page-header {
-    padding: 1.85rem 0 2rem;
+  .highlights-strip-section {
+    margin-top: -2.75rem;
   }
 }
 
 @media (max-width: 575.98px) {
-  .page-header {
-    padding: 1.5rem 0 1.65rem;
+  .hero-banner {
+    padding: 2.4rem 0 4.5rem;
+  }
+
+  .hero-search-card {
+    padding: 0.35rem 0.45rem 0.35rem 0.85rem;
+  }
+
+  .hero-search-input {
+    font-size: 0.92rem;
+  }
+
+  .hero-meta-tags {
+    gap: 0.45rem 1rem;
+    font-size: 0.82rem;
+    margin-top: 1rem;
+  }
+
+  .highlights-strip-section {
+    margin-top: -2.25rem;
+  }
+
+  .highlights-card {
+    padding: 1.15rem;
   }
 
   .page-content {
-    padding: 1.5rem 0 3rem;
+    padding: 1.4rem 0 3rem;
+  }
+
+  .results-bar {
+    padding: 0.85rem 1rem;
   }
 
   .lot-card-body {

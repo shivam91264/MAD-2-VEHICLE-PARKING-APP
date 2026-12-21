@@ -148,7 +148,7 @@
                 {{
                   searchQuery
                     ? 'No results found. Try a different name, address, or pin code.'
-                    : 'We could not find any listings at the moment. Make sure you are signed in and try again.'
+                    : 'We could not find any listings at the moment. Please check back soon.'
                 }}
               </p>
               <button
@@ -385,18 +385,9 @@ export default {
       this.isLoading = true;
       const authToken = localStorage.getItem('authToken'); 
 
-      if (!authToken) {
-        console.error("Authentication token not found in localStorage.");
-        this.isLoading = false;
-        this.initialLoadComplete = true;
-        return; 
-      }
-
       try {
         const response = await axios.get('http://127.0.0.1:5000/parking_lots', {
-          headers: {
-            'Authorization': `Bearer ${authToken}` 
-          }
+          headers: authToken ? { 'Authorization': `Bearer ${authToken}` } : {}
         });
         this.parkingLots = response.data.map(lot => ({
           id: lot.id,

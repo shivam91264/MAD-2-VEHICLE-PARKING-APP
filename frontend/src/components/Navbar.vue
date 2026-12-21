@@ -122,6 +122,27 @@
             </router-link>
           </li>
 
+          <li class="nav-item">
+            <router-link to="/user/parking" class="nav-link custom-nav-link">
+              <i class="bi bi-p-square nav-icon d-lg-none" aria-hidden="true"></i>
+              <span>Parkings</span>
+            </router-link>
+          </li>
+
+          <li class="nav-item">
+            <router-link to="/user/search" class="nav-link custom-nav-link">
+              <i class="bi bi-search nav-icon d-lg-none" aria-hidden="true"></i>
+              <span>Search</span>
+            </router-link>
+          </li>
+
+          <li class="nav-item">
+            <router-link to="/user/about" class="nav-link custom-nav-link">
+              <i class="bi bi-info-circle nav-icon d-lg-none" aria-hidden="true"></i>
+              <span>About</span>
+            </router-link>
+          </li>
+
           <li class="nav-divider d-none d-lg-block" aria-hidden="true"></li>
 
           <li class="nav-item nav-auth-actions">
