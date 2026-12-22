@@ -590,6 +590,7 @@
 import Navbar from '../components/Navbar.vue';
 import Footer from '../components/Footer.vue';
 import axios from 'axios';
+import { API_BASE_URL } from '../api';
 
 export default {
   name: 'UserDashboard',
@@ -637,7 +638,7 @@ export default {
           return;
         }
 
-        const profileResponse = await axios.get('http://127.0.0.1:5000/user_profile', {
+        const profileResponse = await axios.get(`${API_BASE_URL}/user_profile`, {
           headers: { 'Authorization': `Bearer ${token}` }
         });
         this.user = { ...profileResponse.data };
@@ -649,7 +650,7 @@ export default {
           this.user.image = '';
         }
 
-        const bookingsResponse = await axios.get('http://127.0.0.1:5000/user_bookings', {
+        const bookingsResponse = await axios.get(`${API_BASE_URL}/user_bookings`, {
           headers: { 'Authorization': `Bearer ${token}` }
         });
 
@@ -688,7 +689,7 @@ export default {
         };
 
 
-        await axios.patch('http://127.0.0.1:5000/edit_user_profile', dataToUpdate, {
+        await axios.patch(`${API_BASE_URL}/edit_user_profile`, dataToUpdate, {
           headers: { 'Authorization': `Bearer ${token}` }
         });
 

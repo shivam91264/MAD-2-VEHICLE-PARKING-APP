@@ -184,6 +184,7 @@
 <script>
 import Navbar from '../components/Navbar.vue';
 import axios from 'axios';
+import { API_BASE_URL } from '../api';
 
 export default {
   name: 'LoginPage',
@@ -206,7 +207,7 @@ export default {
       this.errorMessage = '';
 
       try {
-        const response = await axios.post('http://127.0.0.1:5000/login', this.form);
+        const response = await axios.post(`${API_BASE_URL}/login`, this.form);
 
         const token = response.data.access_token;
         const user = response.data.user;

@@ -385,6 +385,7 @@
 <script>
 import Navbar from '../components/Navbar.vue';
 import Footer from '../components/Footer.vue';
+import { API_BASE_URL } from '../api';
 import Chart from 'chart.js/auto';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
@@ -458,7 +459,7 @@ export default {
           return;
         }
 
-        const response = await fetch('http://127.0.0.1:5000/admin/stats', {
+        const response = await fetch(`${API_BASE_URL}/admin/stats`, {
           method: 'GET',
           headers: {
             'Content-Type': 'application/json',

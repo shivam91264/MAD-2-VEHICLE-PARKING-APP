@@ -56,6 +56,47 @@ npm run dev
 
 Open the local URL printed by Vite (normally `http://localhost:5173`).
 
+## Deploy frontend to Vercel and backend to Render
+
+The frontend and API are deployed as separate services. Docker is not required.
+
+### 1. Deploy the Flask API to Render
+
+1. Push the project to GitHub and create a **Web Service** in Render from that repository.
+2. Set **Root Directory** to `backend`.
+3. Use these commands:
+
+   ```text
+   Build: pip install -r requirements.txt
+   Start: gunicorn app.app:app
+   ```
+
+4. Create a PostgreSQL database with a managed provider such as Neon. In the Render service's environment settings, add:
+
+   - `DATABASE_URL`: the PostgreSQL connection string
+   - `SECRET_KEY`: a long, random secret
+   - `JWT_SECRET_KEY`: a different long, random secret
+   - `ADMIN_EMAIL` and `ADMIN_PASSWORD`: optional, but set both or neither
+
+   These settings belong in Render's environment configuration, not in Git. The app creates its tables at startup, but this does not copy data from a local SQLite database.
+5. Deploy the service and copy its public URL, for example `https://your-api.onrender.com`.
+
+### 2. Deploy the Vue app to Vercel
+
+1. Import the same GitHub repository as a Vercel project.
+2. Set **Root Directory** to `frontend`, with the Vite framework preset, build command `npm run build`, and output directory `dist`.
+3. Add the environment variable `VITE_API_BASE_URL` with the Render URL from step 1 (for example `https://your-api.onrender.com`, without a trailing slash).
+4. Deploy or redeploy the frontend after setting the variable. The Vercel rewrite configuration supports direct visits and refreshes on Vue routes.
+
+The frontend reads the API URL from `VITE_API_BASE_URL`; for local development it defaults to `http://127.0.0.1:5000`. A sample local value is in `frontend/.env.example`.
+
+### Hosting notes
+
+- SQLite is suitable for local development; use hosted PostgreSQL for Render so your data persists.
+- Celery and Redis code is currently commented out, so do not configure a worker or Redis service unless you re-enable those integrations.
+- MailHog is a local email-testing tool, not a production email service. It is not needed for this deployment.
+- Free hosting plans may sleep or have usage limits; check the providers' current plan details.
+
 ## Enabling the complete local stack
 
 The integrations below will not start from this checkout until their commented-out code and package entries are uncommented:

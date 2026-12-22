@@ -336,6 +336,7 @@
 import Navbar from '../components/Navbar.vue';
 import Footer from '../components/Footer.vue';
 import axios from 'axios'; 
+import { API_BASE_URL } from '../api';
 
 export default {
   name: 'SearchPage',
@@ -386,7 +387,7 @@ export default {
       const authToken = localStorage.getItem('authToken'); 
 
       try {
-        const response = await axios.get('http://127.0.0.1:5000/parking_lots', {
+        const response = await axios.get(`${API_BASE_URL}/parking_lots`, {
           headers: authToken ? { 'Authorization': `Bearer ${authToken}` } : {}
         });
         this.parkingLots = response.data.map(lot => ({

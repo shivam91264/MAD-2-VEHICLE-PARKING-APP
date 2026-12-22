@@ -17,8 +17,8 @@ class Config:
     SQLALCHEMY_DATABASE_URI = DATABASE_URL
     SQLALCHEMY_TRACK_MODIFICATIONS = False
 
-    SECRET_KEY = os.urandom(24)
-    JWT_SECRET_KEY = os.urandom(24)
+    SECRET_KEY = os.getenv('SECRET_KEY') or os.urandom(24)
+    JWT_SECRET_KEY = os.getenv('JWT_SECRET_KEY') or os.urandom(24)
     JWT_ACCESS_TOKEN_EXPIRES = timedelta(hours=1)
     ADMIN_EMAIL = os.getenv('ADMIN_EMAIL')
     ADMIN_PASSWORD = os.getenv('ADMIN_PASSWORD')
