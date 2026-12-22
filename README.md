@@ -41,7 +41,7 @@ The app uses SQLite by default. To use PostgreSQL, copy `backend/.env.example` t
 Start the Flask development server:
 
 ```bash
-python main.py
+python3 main.py
 ```
 
 ### 2. Start the frontend
@@ -58,7 +58,7 @@ Open the local URL printed by Vite (normally `http://localhost:5173`).
 
 ## Enabling the complete local stack
 
-The integrations below will **not** start from this checkout until their commented-out code and package entries are uncommented:
+The integrations below will not start from this checkout until their commented-out code and package entries are uncommented:
 
 - Celery setup and periodic scheduling: `backend/main.py`, `backend/app/config/celeryConfig.py`, and `backend/app/utils/celery_worker.py`
 - Reminder task and email sender: `backend/app/utils/task.py` and `backend/app/utils/mail_service.py`
