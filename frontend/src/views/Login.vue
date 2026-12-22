@@ -1,4 +1,5 @@
 <template>
+  <Navbar />
   <main class="login-page">
     <div class="container py-4 py-md-5">
       <div class="login-shell mx-auto">
@@ -181,10 +182,14 @@
 </template>
 
 <script>
+import Navbar from '../components/Navbar.vue';
 import axios from 'axios';
 
 export default {
   name: 'LoginPage',
+  components: {
+    Navbar
+  },
   data() {
     return {
       form: {

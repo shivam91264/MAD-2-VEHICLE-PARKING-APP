@@ -1,3 +1,3 @@
-#creating cache
-from flask_caching import Cache
-cache = Cache()
+# #creating cache
+# from flask_caching import Cache
+# cache = Cache()

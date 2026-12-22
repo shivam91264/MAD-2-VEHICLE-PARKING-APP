@@ -1,7 +1,7 @@
 # Vehicle Parking App - V2 
 Vehicle Parking App for the IITM MAD-II Project.
 
-This is a full-stack Vehicle Parking Management System that helps users book parking spots and allows admins to manage bookings, slots, and reports. It’s built using **Flask** for the backend and **Vue.js** for the frontend. Redis and Celery are used for background tasks like sending reminders and generating reports, and MailHog is used to test email notifications during development.
+This is a full-stack Vehicle Parking Management System that helps users book parking spots and allows admins to manage bookings, slots, and reports. It’s built using **Flask** for the backend and **Vue.js** for the frontend. Celery, Redis, and MailHog integration code is retained in the repository but currently commented out.
 
 ---
 
@@ -10,9 +10,9 @@ This is a full-stack Vehicle Parking Management System that helps users book par
 - **Frontend:** Vue.js, Bootstrap
 - **Backend:** Flask (Python)
 - **Database:** SQLite locally; PostgreSQL when `DATABASE_URL` is configured
-- **Task Queue:** Celery + Redis
-- **Email Service (for dev):** MailHog
-- **Others:** Redis for caching, Celery Beat for periodic jobs
+<!-- - **Task Queue:** Celery + Redis (currently disabled)
+- **Email Service (for dev):** MailHog (currently disabled)
+- **Others:** Redis for caching, Celery Beat for periodic jobs (currently disabled) -->
 
 ---
 
@@ -52,25 +52,17 @@ python3 main.py
 
 
 
-# Start Redis in background (make sure it's installed)
-redis-server
-
-
-
-# Celery Worker (for background tasks)
-celery -A main.celery_app worker --loglevel=info
-
-
-
-# Celery Beat (for scheduled tasks)
-celery -A main.celery_app beat --loglevel=info
-
-
-
-# Simply run the command (make sure MailHog is installed)
-MailHog
-
-
-
-#MailHog Web Interface
-http://localhost:8025
+# DISABLED: Start Redis in background (make sure it's installed)
+# redis-server
+#
+# DISABLED: Celery Worker (for background tasks)
+# celery -A main.celery_app worker --loglevel=info
+#
+# DISABLED: Celery Beat (for scheduled tasks)
+# celery -A main.celery_app beat --loglevel=info
+#
+# DISABLED: Start MailHog (make sure it's installed)
+# MailHog
+#
+# DISABLED: MailHog Web Interface
+# http://localhost:8025

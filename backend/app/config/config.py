@@ -22,6 +22,6 @@ class Config:
     JWT_ACCESS_TOKEN_EXPIRES = timedelta(hours=1)
     ADMIN_EMAIL = os.getenv('ADMIN_EMAIL')
     ADMIN_PASSWORD = os.getenv('ADMIN_PASSWORD')
-    CACHE_TYPE= 'RedisCache'
-    CACHE_REDIS_URL= 'redis://localhost:6379/3'
-    CACHE_DEFAULT_TIMEOUT= 10
+    # CACHE_TYPE= 'RedisCache'
+    # CACHE_REDIS_URL= 'redis://localhost:6379/3'
+    # CACHE_DEFAULT_TIMEOUT= 10
