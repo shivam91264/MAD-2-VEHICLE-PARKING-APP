@@ -1233,7 +1233,12 @@ export default {
 
 @media (max-width: 575.98px) {
   .hero-img {
-    height: 460px;
+    height: 560px;
+  }
+
+  .hero-content-layer {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
   }
 
   .hero-text-box {
