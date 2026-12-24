@@ -1,11 +1,12 @@
 <template>
-  <nav class="navbar navbar-expand-lg navbar-dark app-navbar">
+  <nav ref="navbar" class="navbar navbar-expand-lg navbar-dark app-navbar">
     <div class="container">
       <!-- Brand Lockup -->
       <router-link
         to="/"
         class="navbar-brand brand-link"
         aria-label="Vehicle Parking App Home"
+        @click="closeMenu"
       >
         <div class="brand-logo" aria-hidden="true">P</div>
         <div class="brand-text-group">
@@ -16,25 +17,33 @@
         </div>
       </router-link>
 
-      <!-- Mobile Menu Toggle -->
+      <!-- Mobile Menu Toggle (Vue-controlled so it always opens & closes cleanly) -->
       <button
         class="navbar-toggler custom-toggler"
+        :class="{ 'is-open': isMenuOpen }"
         type="button"
-        data-bs-toggle="collapse"
-        data-bs-target="#navItems"
         aria-controls="navItems"
-        aria-expanded="false"
+        :aria-expanded="isMenuOpen ? 'true' : 'false'"
         aria-label="Toggle navigation"
+        @click="toggleMenu"
       >
-        <span class="navbar-toggler-icon"></span>
+        <span class="hamburger-icon" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
       </button>
 
       <!-- Collapsible Navigation -->
-      <div class="collapse navbar-collapse custom-collapse" id="navItems">
+      <div
+        id="navItems"
+        class="collapse navbar-collapse custom-collapse"
+        :class="{ show: isMenuOpen }"
+      >
         <!-- LOGGED-IN MENU -->
         <ul v-if="isLoggedIn" class="navbar-nav ms-auto align-items-lg-center nav-list">
           <li class="nav-item">
-            <router-link to="/" class="nav-link custom-nav-link">
+            <router-link to="/" class="nav-link custom-nav-link" @click="closeMenu">
               <i class="bi bi-house-door nav-icon d-lg-none" aria-hidden="true"></i>
               <span>Home</span>
             </router-link>
@@ -43,31 +52,31 @@
           <!-- User Links -->
           <template v-if="userRole === 'user'">
             <li class="nav-item">
-              <router-link to="/user/dashboard" class="nav-link custom-nav-link">
+              <router-link to="/user/dashboard" class="nav-link custom-nav-link" @click="closeMenu">
                 <i class="bi bi-grid-1x2 nav-icon d-lg-none" aria-hidden="true"></i>
                 <span>Dashboard</span>
               </router-link>
             </li>
             <li class="nav-item">
-              <router-link to="/user/parking" class="nav-link custom-nav-link">
+              <router-link to="/user/parking" class="nav-link custom-nav-link" @click="closeMenu">
                 <i class="bi bi-p-square nav-icon d-lg-none" aria-hidden="true"></i>
                 <span>Parkings</span>
               </router-link>
             </li>
             <li class="nav-item">
-              <router-link to="/user/search" class="nav-link custom-nav-link">
+              <router-link to="/user/search" class="nav-link custom-nav-link" @click="closeMenu">
                 <i class="bi bi-search nav-icon d-lg-none" aria-hidden="true"></i>
                 <span>Search</span>
               </router-link>
             </li>
             <li class="nav-item">
-              <router-link to="/user/summary" class="nav-link custom-nav-link">
+              <router-link to="/user/summary" class="nav-link custom-nav-link" @click="closeMenu">
                 <i class="bi bi-bar-chart-line nav-icon d-lg-none" aria-hidden="true"></i>
                 <span>Summary</span>
               </router-link>
             </li>
             <li class="nav-item">
-              <router-link to="/user/about" class="nav-link custom-nav-link">
+              <router-link to="/user/about" class="nav-link custom-nav-link" @click="closeMenu">
                 <i class="bi bi-info-circle nav-icon d-lg-none" aria-hidden="true"></i>
                 <span>About</span>
               </router-link>
@@ -77,19 +86,19 @@
           <!-- Admin Links -->
           <template v-else-if="userRole === 'admin'">
             <li class="nav-item">
-              <router-link to="/admin/dashboard" class="nav-link custom-nav-link">
+              <router-link to="/admin/dashboard" class="nav-link custom-nav-link" @click="closeMenu">
                 <i class="bi bi-grid-1x2 nav-icon d-lg-none" aria-hidden="true"></i>
                 <span>Admin Dashboard</span>
               </router-link>
             </li>
             <li class="nav-item">
-              <router-link to="/admin/users" class="nav-link custom-nav-link">
+              <router-link to="/admin/users" class="nav-link custom-nav-link" @click="closeMenu">
                 <i class="bi bi-people nav-icon d-lg-none" aria-hidden="true"></i>
                 <span>View Users</span>
               </router-link>
             </li>
             <li class="nav-item">
-              <router-link to="/admin/summary" class="nav-link custom-nav-link">
+              <router-link to="/admin/summary" class="nav-link custom-nav-link" @click="closeMenu">
                 <i class="bi bi-bar-chart-line nav-icon d-lg-none" aria-hidden="true"></i>
                 <span>Admin Summary</span>
               </router-link>
@@ -116,28 +125,28 @@
         <!-- LOGGED-OUT MENU -->
         <ul v-else class="navbar-nav ms-auto align-items-lg-center nav-list">
           <li class="nav-item">
-            <router-link to="/" class="nav-link custom-nav-link">
+            <router-link to="/" class="nav-link custom-nav-link" @click="closeMenu">
               <i class="bi bi-house-door nav-icon d-lg-none" aria-hidden="true"></i>
               <span>Home</span>
             </router-link>
           </li>
 
           <li class="nav-item">
-            <router-link to="/user/parking" class="nav-link custom-nav-link">
+            <router-link to="/user/parking" class="nav-link custom-nav-link" @click="closeMenu">
               <i class="bi bi-p-square nav-icon d-lg-none" aria-hidden="true"></i>
               <span>Parkings</span>
             </router-link>
           </li>
 
           <li class="nav-item">
-            <router-link to="/user/search" class="nav-link custom-nav-link">
+            <router-link to="/user/search" class="nav-link custom-nav-link" @click="closeMenu">
               <i class="bi bi-search nav-icon d-lg-none" aria-hidden="true"></i>
               <span>Search</span>
             </router-link>
           </li>
 
           <li class="nav-item">
-            <router-link to="/user/about" class="nav-link custom-nav-link">
+            <router-link to="/user/about" class="nav-link custom-nav-link" @click="closeMenu">
               <i class="bi bi-info-circle nav-icon d-lg-none" aria-hidden="true"></i>
               <span>About</span>
             </router-link>
@@ -146,11 +155,11 @@
           <li class="nav-divider d-none d-lg-block" aria-hidden="true"></li>
 
           <li class="nav-item nav-auth-actions">
-            <router-link to="/login" class="btn btn-nav-login">
+            <router-link to="/login" class="btn btn-nav-login" @click="closeMenu">
               <i class="bi bi-box-arrow-in-right" aria-hidden="true"></i>
               <span>Login</span>
             </router-link>
-            <router-link to="/signup" class="btn btn-nav-signup">
+            <router-link to="/signup" class="btn btn-nav-signup" @click="closeMenu">
               <i class="bi bi-person-plus" aria-hidden="true"></i>
               <span>Signup</span>
             </router-link>
@@ -164,6 +173,11 @@
 <script>
 export default {
   name: "Navbar",
+  data() {
+    return {
+      isMenuOpen: false
+    };
+  },
   computed: {
     isLoggedIn() {
       return !!localStorage.getItem('authToken');
@@ -172,12 +186,49 @@ export default {
       return localStorage.getItem('userRole');
     }
   },
+  watch: {
+    $route() {
+      this.closeMenu();
+    }
+  },
+  mounted() {
+    document.addEventListener('click', this.handleClickOutside);
+    document.addEventListener('keydown', this.handleKeydown);
+    window.addEventListener('resize', this.handleResize);
+  },
+  beforeUnmount() {
+    document.removeEventListener('click', this.handleClickOutside);
+    document.removeEventListener('keydown', this.handleKeydown);
+    window.removeEventListener('resize', this.handleResize);
+  },
   methods: {
+    toggleMenu() {
+      this.isMenuOpen = !this.isMenuOpen;
+    },
+    closeMenu() {
+      this.isMenuOpen = false;
+    },
+    handleClickOutside(event) {
+      if (this.isMenuOpen && this.$refs.navbar && !this.$refs.navbar.contains(event.target)) {
+        this.closeMenu();
+      }
+    },
+    handleKeydown(event) {
+      if (event.key === 'Escape' && this.isMenuOpen) {
+        this.closeMenu();
+      }
+    },
+    handleResize() {
+      if (window.innerWidth >= 992 && this.isMenuOpen) {
+        this.closeMenu();
+      }
+    },
     logout() {
       console.log("User is logging out...");
+      this.closeMenu();
       localStorage.removeItem('authToken');
       localStorage.removeItem('userRole');
-      
+
       this.$router.push('/login');
     }
   }
@@ -261,26 +312,65 @@ export default {
 
 /* Mobile Toggler */
 .custom-toggler {
+  position: relative;
+  z-index: 1031;
+  min-width: 40px;
+  min-height: 38px;
   padding: 0.42rem 0.58rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 9px;
   background-color: rgba(255, 255, 255, 0.06);
   transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
-.custom-toggler:hover {
+.custom-toggler:hover,
+.custom-toggler.is-open {
   background-color: rgba(255, 255, 255, 0.12);
   border-color: rgba(255, 255, 255, 0.32);
 }
 
 .custom-toggler:focus {
-  box-shadow: 0 0 0 3px rgba(147, 197, 253, 0.32);
+  box-shadow: none;
   outline: none;
 }
 
-.custom-toggler .navbar-toggler-icon {
-  width: 1.25rem;
-  height: 1.25rem;
+.custom-toggler:focus-visible {
+  box-shadow: 0 0 0 3px rgba(147, 197, 253, 0.35);
+  outline: none;
+}
+
+/* Animated Hamburger / Close Icon */
+.hamburger-icon {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 20px;
+  height: 20px;
+}
+
+.hamburger-icon span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: #e2e8f0;
+  border-radius: 2px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.custom-toggler.is-open .hamburger-icon span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.custom-toggler.is-open .hamburger-icon span:nth-child(2) {
+  opacity: 0;
+}
+
+.custom-toggler.is-open .hamburger-icon span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
 }
 
 /* Nav Links */
@@ -465,6 +555,8 @@ export default {
     left: 0;
     right: 0;
     z-index: 1030;
+    max-height: calc(100vh - 68px);
+    overflow-y: auto;
     background: linear-gradient(180deg, #132048 0%, #0f172a 100%);
     padding: 0.85rem 1rem 1.15rem;
     border-top: 1px solid rgba(255, 255, 255, 0.1);
@@ -472,6 +564,21 @@ export default {
     border-bottom-left-radius: 16px;
     border-bottom-right-radius: 16px;
     box-shadow: 0 20px 36px rgba(15, 23, 42, 0.34);
+  }
+
+  .custom-collapse.show {
+    animation: mobileMenuIn 0.18s ease-out;
+  }
+
+  @keyframes mobileMenuIn {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
   .nav-list {
